@@ -1,0 +1,122 @@
+{
+  "$schema": "/home/agent/.config/opencode/skills/plugin/open-bot.plugin.schema.json",
+  "id": "archive-viewer",
+  "name": "Archive Viewer",
+  "version": "0.4.1",
+  "description": "Browse, preview and extract .zip, .tar, .tar.gz and other compressed archives from your workspace in a dashboard tab. Also receives archives shared from other apps (Open with / Share a copy).",
+  "author": "M2Tech-Solutions",
+  "repo": "M2Tech-Solutions/archive-viewer",
+  "category": "utilities",
+  "tags": [
+    "archives",
+    "zip",
+    "tar",
+    "files",
+    "extract"
+  ],
+  "compatibility": {
+    "minApiVersion": "1.1.0"
+  },
+  "configs": [
+    {
+      "key": "workspace",
+      "label": "Workspace folder to scan for archives",
+      "def": "/home/agent/workspace",
+      "type": "string"
+    }
+  ],
+  "files": [
+    {
+      "name": "server.ts",
+      "source": "server/server.ts",
+      "exec": true
+    },
+    {
+      "name": "index.html",
+      "source": "server/index.html",
+      "exec": false
+    },
+    {
+      "name": "app.ts",
+      "source": "server/app.ts",
+      "exec": false
+    },
+    {
+      "name": "styles.css",
+      "source": "server/styles.css",
+      "exec": false
+    },
+    {
+      "name": "tour.json",
+      "source": "tour.json",
+      "exec": false
+    }
+  ],
+  "dashboard": {
+    "pages": {
+      "entry": "server.ts",
+      "ui": "server/index.html"
+    },
+    "tabs": [
+      {
+        "id": "archives",
+        "title": "Archives",
+        "icon": "archive",
+        "kind": "app"
+      }
+    ],
+    "commands": [
+      {
+        "id": "open-archive",
+        "title": "Ouvrir dans Archives",
+        "tab": "archives"
+      }
+    ],
+    "fileHandlers": [
+      {
+        "command": "open-archive",
+        "mode": "open",
+        "extensions": [
+          ".zip",
+          ".tar",
+          ".tgz",
+          ".gz",
+          ".br",
+          ".tbz2",
+          ".tbz",
+          ".txz",
+          ".tzst"
+        ]
+      },
+      {
+        "command": "open-archive",
+        "mode": "send",
+        "extensions": [
+          ".zip",
+          ".tar",
+          ".tgz",
+          ".gz",
+          ".br",
+          ".tbz2",
+          ".tbz",
+          ".txz",
+          ".tzst"
+        ]
+      }
+    ],
+    "tours": [
+      {
+        "id": "archives-tour",
+        "title": "English · Français",
+        "source": "tour.json",
+        "trigger": "first-open"
+      }
+    ]
+  },
+  "setup": {
+    "commands": [
+      "DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends bzip2 xz-utils zstd"
+    ],
+    "uninstall": []
+  }
+}

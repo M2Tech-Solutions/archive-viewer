@@ -1,0 +1,66 @@
+{
+  "id": "archives-tour",
+  "title": {
+    "en": "Discover the Archive Viewer",
+    "fr": "Découvrir la visionneuse d'archives"
+  },
+  "version": 1,
+  "steps": [
+    {
+      "id": "welcome",
+      "page": "app:archives",
+      "target": "archives.title",
+      "title": { "en": "Your archives", "fr": "Vos archives" },
+      "description": {
+        "en": "This tab lists the compressed archives (.zip, .tar, .tar.gz…) found in your workspace. Browse them, preview files inside, or extract everything into a new folder.",
+        "fr": "Cet onglet liste les archives compressées (.zip, .tar, .tar.gz…) trouvées dans votre espace de travail. Parcourez-les, prévisualisez les fichiers qu'elles contiennent, ou extrayez tout dans un nouveau dossier."
+      },
+      "highlight": "circle"
+    },
+    {
+      "id": "search",
+      "page": "app:archives",
+      "target": "archives.search",
+      "title": { "en": "Filter the list", "fr": "Filtrer la liste" },
+      "description": {
+        "en": "Type a few letters to filter the archives by file name.",
+        "fr": "Tapez quelques lettres pour filtrer les archives par nom de fichier."
+      },
+      "highlight": "circle"
+    },
+    {
+      "id": "open",
+      "page": "app:archives",
+      "target": "archives.list",
+      "advance": "click",
+      "title": { "en": "Open an archive", "fr": "Ouvrir une archive" },
+      "description": {
+        "en": "Click an archive to see its contents like a file explorer. Click a file inside to preview it (text or image), or use Extract all to write the contents into a new folder of your workspace.",
+        "fr": "Cliquez sur une archive pour voir son contenu comme un explorateur de fichiers. Cliquez sur un fichier pour l'aperçu (texte ou image), ou utilisez Tout extraire pour écrire le contenu dans un nouveau dossier de votre espace de travail."
+      },
+      "highlight": "circle"
+    },
+    {
+      "id": "refresh",
+      "page": "app:archives",
+      "target": "archives.refresh",
+      "title": { "en": "Rescan the workspace", "fr": "Rescanner l'espace de travail" },
+      "description": {
+        "en": "Added a new archive? Click Refresh to rescan the workspace. Archives stay on your desktop — nothing is uploaded anywhere.",
+        "fr": "Vous avez ajouté une archive ? Cliquez Actualiser pour rescanner l'espace de travail. Les archives restent sur votre bureau — rien n'est téléversé ailleurs."
+      },
+      "highlight": "circle"
+    },
+    {
+      "id": "help",
+      "page": "app:archives",
+      "target": "archives.help",
+      "title": { "en": "Replay this tour", "fr": "Revoir cette visite" },
+      "description": {
+        "en": "Click Help anytime to replay this guided tour. Enjoy!",
+        "fr": "Cliquez Aide en tout temps pour revoir cette visite guidée. Bonne exploration !"
+      },
+      "highlight": "circle"
+    }
+  ]
+}

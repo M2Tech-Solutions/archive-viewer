@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Archives</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="title-wrap">
+        <h1 id="app-title" data-ob-tour="archives.title">Archives</h1>
+        <span id="app-subtitle" class="muted"></span>
+      </div>
+      <div class="topbar-actions">
+        <input id="search" data-ob-tour="archives.search" type="search" autocomplete="off" />
+        <button id="refresh" data-ob-tour="archives.refresh" class="btn" type="button"></button>
+        <button id="help" data-ob-tour="archives.help" class="btn btn-ghost" type="button"></button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section id="list-pane" class="pane">
+        <div id="list-status" class="pane-status"></div>
+        <ul id="archive-list" data-ob-tour="archives.list" class="archive-list"></ul>
+        <div id="list-truncated" class="note hidden"></div>
+      </section>
+
+      <section id="detail-pane" class="pane">
+        <button id="back" class="btn btn-ghost back" type="button"></button>
+        <div id="detail-body">
+          <div id="detail-placeholder" class="placeholder"></div>
+          <div id="detail-loading" class="placeholder hidden"></div>
+          <div id="detail-error" class="error-card hidden">
+            <p id="detail-error-text"></p>
+            <button id="detail-retry" class="btn" type="button"></button>
+          </div>
+          <div id="detail-content" class="hidden">
+            <div id="detail-head">
+              <div class="detail-title-row">
+                <h2 id="detail-name"></h2>
+                <span id="detail-kind" class="chip"></span>
+              </div>
+              <p id="detail-summary" class="muted"></p>
+            </div>
+            <div id="detail-actions">
+              <label id="dest-label" for="dest"></label>
+              <div class="dest-row">
+                <input id="dest" type="text" autocomplete="off" />
+                <button id="extract" class="btn btn-primary" type="button"></button>
+              </div>
+              <p id="extract-message" class="note" role="status"></p>
+            </div>
+            <div id="extract-result" class="hidden">
+              <p id="extract-summary"></p>
+              <ul id="skip-list"></ul>
+            </div>
+            <div id="entry-filter-wrap">
+              <input id="entry-filter" type="search" autocomplete="off" />
+            </div>
+            <div id="tree" class="tree"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="overlay" class="overlay hidden">
+      <div class="overlay-card" role="dialog" aria-modal="true" aria-labelledby="preview-title">
+        <div class="overlay-head">
+          <h2 id="preview-title"></h2>
+          <button id="preview-close" class="btn btn-ghost" type="button">✕</button>
+        </div>
+        <div id="preview-body"></div>
+      </div>
+    </div>
+
+    <div id="confirm-dialog" class="overlay hidden">
+      <div class="overlay-card small" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+        <h2 id="confirm-title"></h2>
+        <p id="confirm-text"></p>
+        <div class="row">
+          <button id="confirm-cancel" class="btn" type="button"></button>
+          <button id="confirm-ok" class="btn btn-primary" type="button"></button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+
+    <script type="module" src="./app.ts"></script>
+  </body>
+</html>
